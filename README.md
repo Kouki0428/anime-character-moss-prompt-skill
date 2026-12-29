@@ -13,6 +13,7 @@ A tiny **Agent Skill** that captures how to prompt **MOSS-Image** (local ComfyUI
 | `references/rejected.md` | rejected prompts / versions and lessons learned |
 | `references/templates.md` | copy-paste templates, optical word list, hairstyle list, v6 landmark set |
 | `references/params-and-pitfalls.md` | environment, API graph, upscale chain, tool quirks |
+| `references/comic-multipanel.md` | multi-panel comic / storyboard: `canvas:"multi_panel"`, per-panel `object` items, speech-bubble `text` items (literal Chinese), `NEG_COMIC`, grid coordinates, cases |
 | `scripts/moss_tools.py` | helper: compile layout, scale draft bbox, MOSS graph, wait/download, ESRGAN upscale |
 | `CHANGELOG.md` | version history of this skill |
 
