@@ -1,7 +1,7 @@
 ---
 name: anime-character-moss-prompt-skill
 description: 用本地 MOSS-Image（ComfyUI + 芝芝/zhizhi LoRA）生成动画角色 CG 的提示词写作与生产技能：layout 编译（summary.meta + 布局锚点框）、自然语言 caption 写法、人物/瞳色/手部/精细度规则、特殊镜头光学词、提示词换发型、「2D 动画角色 × 真实景点照片」合成感配方、负面词、采样参数、放大链与踩坑清单。当用户要求用 MOSS 生图/重抽/写或改 MOSS 提示词，或排查「3D 感、瞳色漂移、手畸形、发虚、黑框、背景/构图/姿势不对」等问题时使用。
-version: 1.2.0
+version: 1.3.0
 ---
 
 # anime-character-moss-prompt-skill
@@ -147,6 +147,7 @@ prompt = compile_prompt(draft)   # 返回的是 JSON 字符串，直接喂 CLIPT
 - 台词每条 ≤ 8 个汉字；`summary.meta`：黑白 `["manga","comic page","black and white manga"]`（竖条可加 `yonkoma`），彩色 `["manga","comic page","anime illustration"]`。
 - 风险：格内手部畸形（抱猫手粘连）、跨格服装/发型漂移 → caption 写死 `wears <outfit> in every panel`，简单手部动作，多抽 seed。
 - 详见 `references/comic-multipanel.md`（含网格坐标、模板、已登记案例）；脚本 `lora_tools/zhizhi_run/moss_comic.py`、`moss_comic_fix.py`；产物 `outputs/moss_comic_test/`。
+- **日漫短篇（右→左多格，6 页实测 6/6 对位，v1.3.0 补充）**：summary 开头写 `Read in Japanese manga order, right to left and top to bottom.` 并逐格列明位置（`Panel 1 is the wide panel across the top; panel 2 is the bottom-right panel; panel 3 is the bottom-left panel.`），每条 item caption 以 `Panel N (位置):` 开头。版式：上宽+下2、上2+下2、上宽+中2+下宽、上2+下宽都成立。`label:"text"` 可画四种：对话气泡 / 思考泡（cloud dots）/ 旁白框（rectangular narration box）/ 拟声词（sound effect characters with no bubble）。**黑白还是彩色由 caption 的颜色词决定**（meta 写 black and white 也压不住 黄雨衣/红项圈/金铃铛 → 出彩漫）；要黑白就别写颜色词。RTL 非 100% 稳定，生成后必须逐页复核格子对位，错位换 seed 重抽。脚本 `lora_tools/zhizhi_run/moss_comic_story.py`；产物 `outputs/moss_manga_story/`。
 
 ## 12. 参考文件
 

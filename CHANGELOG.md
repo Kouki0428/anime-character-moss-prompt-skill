@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v1.3.0 — 2026-12-30
+- 新增「日漫短篇（右→左多格）」实测：6 页《雨停之后》6/6 页阅读顺序对位、12/12 条文字全对（气泡/思考泡/旁白框/拟声词）。SKILL.md §11 与 `references/comic-multipanel.md` §7 补充：RTL 写法（summary 逐格列明位置 + `Panel N (位置):` caption 前缀）、4 种版式、`label:"text"` 四种用法、**颜色词决定黑白/彩色**、RTL 需复核。脚本 `moss_comic_story.py`；产物 `outputs/moss_manga_story/`。
+
 ## v1.2.0 — 2026-12-30
 - 新增多格漫画 / 分镜实测章节（SKILL.md §11 + `references/comic-multipanel.md`）：`canvas:"multi_panel"` + 每格 `object` item + 气泡 `text` item（literal 中文台词）、`NEG_COMIC` 负面词、1232×1584 网格坐标、已登记案例（A 竖条四格 9.5、C2 2×2 9.5、B2 2×2 8、B/C 右→左初版被否）。
 - 关键教训：**2×2 一律「左→右、上→下」并在 caption 写明 panel 1=top-left …；日式右→左顺序会导致下排两格对调**；竖条四格最稳。

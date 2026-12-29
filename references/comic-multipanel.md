@@ -58,3 +58,33 @@ prompt = compile_prompt(draft); graph["5"]["inputs"]["text"] = NEG_COMIC   # 负
 - 跨格服装/发型漂移（黄雨衣→开衫；单马尾→双马尾）→ summary caption 加一句 `zhizhi wears her <outfit> and has her hair in <style> in every panel (where she appears)`。
 - 一个角色不出现的格子（如只画猫）→ 明确写 `no people in this panel`。
 - 「自己淋湿」这类因果动作经常只画动作不画结果 → 把结果写成可见状态（`her shoulder is soaked, water dripping from her hair`）。
+
+---
+
+## 7. 日漫短篇测试（6 页，右→左多格，2026-12-30 第二批）
+
+产物：`outputs/moss_manga_story/`（《雨停之后》6 页）；脚本 `lora_tools/zhizhi_run/moss_comic_story.py`。
+**结果：6/6 页日式阅读顺序（右→左、上→下）全部对位，12/12 条文字（气泡/思考泡/旁白框/拟声词）全对。** 每页 1 次生成，未重抽。
+
+**可行写法（与 §2 的 RTL 教训并存，务必看）**
+- summary caption 开头写死：`Read in Japanese manga order, right to left and top to bottom.` 然后**逐格列明位置**：
+  `Panel 1 is the wide panel across the top; panel 2 is the bottom-right panel; panel 3 is the bottom-left panel.`
+  （4 格如：`Panel 1 is the top-right panel; panel 2 is the top-left panel; panel 3 is the bottom-right panel; panel 4 is the bottom-left panel.`）
+- 每条 item caption 以 `Panel N (位置):` 开头（如 `Panel 2 (bottom-right): close-up of ...`）。
+- 本批用过的版式（都成立）：3 格 = 上宽 + 下 2；4 格 = 上 2 + 下 2（右→左 2×2）；4 格 = 上宽 + 中 2 + 下宽；3 格 = 上 2 + 下宽。
+- **RTL 不是 100% 稳定**：第一批四格测试里右→左 2×2 曾把下排对调（§5 的 B/C 初版）。所以每页生成后要复核「哪格画了什么」，错位就换 seed 重抽；反正每页约 2.5 分钟。
+
+**label:"text" 的四种用法（全部实测成立）**
+| 类型 | caption 写法 | 例 |
+|---|---|---|
+| 对话气泡 | `A white speech bubble with black outline and a small tail at the {位置}, containing bold hand-lettered Chinese text` | 「你也在躲雨吗？」「小铃，你回来啦。」 |
+| 思考泡 | `A round thought bubble with small cloud dots trailing toward zhizhi, at the {位置}, containing hand-lettered Chinese text` | 「……在等谁呢？」 |
+| 旁白框 | `A rectangular white narration box with thin black border at the {位置}, containing neat printed Chinese text` | 「梅雨季的第九天」「雨停了。」「雨还在下。」 |
+| 拟声词 | `Bold hand-lettered sound effect characters with no bubble at the {位置}, playful manga lettering` | 「叮铃」「叮铃叮铃」 |
+
+**黑白 vs 彩色由 caption 的颜色词决定**：meta 写 `["manga","comic page","black and white manga"]` 也压不住——只要 caption 写了 黄雨衣 / 红项圈 / 金铃铛 / 橙粉夕阳 等颜色词，就会出成全彩日漫（本批 6 页全是低饱和暖色调彩漫，画风统一、也好看）。要严格黑白：caption 不写颜色词，改灰度描述（`her raincoat is light grey with screentone`），这条「待验证」。
+
+**其他经验**
+- 同一道具（`a small white cat with a tiny red collar and a small golden bell`）每格复述一遍可保持前后一致；人物首次出现写全描述、之后只写 `zhizhi`。
+- 格内动作细节（如「猫突然停步竖耳」）偶尔被画成别的动作——不崩就接受，或改词重抽。
+- 6 页是 6 次独立生成、独立 seed（8101–8106），脚本 PAGES 字典按页配置，可只重抽单页：`python moss_comic_story.py 3`。
