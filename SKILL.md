@@ -1,7 +1,7 @@
 ---
 name: anime-character-moss-prompt-skill
 description: 用本地 MOSS-Image（ComfyUI + 芝芝/zhizhi LoRA）生成动画角色 CG 的提示词写作与生产技能：layout 编译（summary.meta + 布局锚点框）、自然语言 caption 写法、人物/瞳色/手部/精细度规则、特殊镜头光学词、提示词换发型、「2D 动画角色 × 真实景点照片」合成感配方、负面词、采样参数、放大链与踩坑清单。当用户要求用 MOSS 生图/重抽/写或改 MOSS 提示词，或排查「3D 感、瞳色漂移、手畸形、发虚、黑框、背景/构图/姿势不对」等问题时使用。
-version: 1.1.0
+version: 1.2.0
 ---
 
 # anime-character-moss-prompt-skill
@@ -139,10 +139,20 @@ prompt = compile_prompt(draft)   # 返回的是 JSON 字符串，直接喂 CLIPT
 - 每次更新后 `git add/commit/push`（仓库 `anime-character-moss-prompt-skill`）。
 - 不要把未验证的猜测写进规则；标明「实测」或「待验证」。
 
-## 11. 参考文件
+## 11. 多格漫画 / 分镜（实测 2026-12-30：3 个四格故事，2 个 9.5 分 / 1 个 8 分）
+
+- 用 Layout 的 `canvas:"multi_panel"`：**每格一个 `label:"object"` item**（bbox=格子区域，caption 以 `Panel 1 (top-left): ...` / `Strip 1: ...` 开头写清场景+动作+表情+背景），**每个气泡一个 `label:"text"` item**（`caption` 写气泡位置+样式，`text` 写中文台词原文，`bbox` 放进对应格子内）。中文气泡字**逐字正确**（14/14）。
+- **2×2 网格一律「左→右、上→下」**：caption 明写 `panel 1 is the top-left panel, panel 2 the top-right panel, panel 3 the bottom-left panel and panel 4 the bottom-right panel`。用日式右→左顺序时**下排两格会对调**（B 初版 4/10、C 初版 7.5/10）；**竖条四格最稳**（4 条横带从上到下，一次 9.5 分）。
+- **负面词换 `NEG_COMIC`**：去掉 `text, signature, watermark`（会压掉气泡字）和 `two girls, multiple girls, extra person, duplicate, clone, twins`（双人同框）。
+- 台词每条 ≤ 8 个汉字；`summary.meta`：黑白 `["manga","comic page","black and white manga"]`（竖条可加 `yonkoma`），彩色 `["manga","comic page","anime illustration"]`。
+- 风险：格内手部畸形（抱猫手粘连）、跨格服装/发型漂移 → caption 写死 `wears <outfit> in every panel`，简单手部动作，多抽 seed。
+- 详见 `references/comic-multipanel.md`（含网格坐标、模板、已登记案例）；脚本 `lora_tools/zhizhi_run/moss_comic.py`、`moss_comic_fix.py`；产物 `outputs/moss_comic_test/`。
+
+## 12. 参考文件
 
 - `references/accepted.md`：被用户认可的好图档案（完整提示词 + seed + 结论）。
 - `references/rejected.md`：被否的提示词/版本与教训。
+- `references/comic-multipanel.md`：多格漫画/分镜专章（multi_panel + 气泡 text + 网格坐标 + 模板 + 案例）。
 - `references/templates.md`：可套用的模板、光学词表、发型词表、真实景点 v6 模板。
 - `references/params-and-pitfalls.md`：环境、启动命令、尺寸、放大、工具怪癖（media_read 429 等）。
 - `scripts/moss_tools.py`：编译 layout、缩放草稿 bbox、构图、放大等可直接调用的函数。
