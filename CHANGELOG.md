@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v1.2.0 — 2026-12-30
+- 新增多格漫画 / 分镜实测章节（SKILL.md §11 + `references/comic-multipanel.md`）：`canvas:"multi_panel"` + 每格 `object` item + 气泡 `text` item（literal 中文台词）、`NEG_COMIC` 负面词、1232×1584 网格坐标、已登记案例（A 竖条四格 9.5、C2 2×2 9.5、B2 2×2 8、B/C 右→左初版被否）。
+- 关键教训：**2×2 一律「左→右、上→下」并在 caption 写明 panel 1=top-left …；日式右→左顺序会导致下排两格对调**；竖条四格最稳。
+- 实测脚本：`lora_tools/zhizhi_run/moss_comic.py`、`moss_comic_fix.py`；产物 `outputs/moss_comic_test/`。
+
 ## v1.1.0 — 2026-12-30
 - 新建 skill 仓库（`anime-character-moss-prompt-skill`）。
 - SKILL.md：硬参数/两条路线（layout+meta vs caption-only）/人物句（蓝眼×2）/精细度配方（D015 tail vs v5 简化词之坑）/手部规则（禁止藏手裁手）/真实景点 v6 配方/光学词表/换发型词表/验证清单/故障→对策/维护协议。
