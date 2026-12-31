@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.5.1 — 2026-12-30
+- 用户否决 v1.5.0 的「FLAT2D 平涂句」整批（6 个种子仍 3D 感重）并要求「原皮」→ 新增 R14：否定句里的 3D/render/shading/glossy 会反带 3D 感、纯色底+方形大头像手办、非原皮削弱角色锚点。
+- 头像 2D 最终配方（SKILL.md §12）：D015 尾句 + 实景背景 + 原皮白水手服 + 1232×1584 生成裁 1024 方形；第 3 批 `原皮2D_A03/A04/A11/A12`（种子 9751–9755），复核 8.5–9，产物 `outputs/moss_avatar_test/`（`overview_original_skin_2d.png`、`prompts_v3/`、`原皮2D_竖版原图/`），脚本 `moss_avatar10c.py`。
+
 ## v1.5.0 — 2026-12-30
 - 用户反馈 A03/A04 初版「3D 感太重」+ 要社媒头像带可爱小动作 → 重做并通过：A03r2 鼓腮+小拳头 7.5–8、A04r 惊讶+捧脸 8；新增 4 张社媒头像：A11 比耶 Wink 9、A12r2 猫爪姿势 9、A13 挥手 7.5、A14 双手托腮 8.5。产物 `outputs/moss_avatar_test/`（`overview_social_v2.png`、`prompts_v2/`），脚本 `moss_avatar10b.py`。
 - SKILL.md §12 补：`FLAT2D` 平涂约束句、鼓腮/惊讶/猫爪的机制写法、可爱动作命中率。references/rejected.md 新增 R13。
