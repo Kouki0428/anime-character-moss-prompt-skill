@@ -86,3 +86,10 @@
 - **原因**：头像初版 prompt 只有 `airy painterly brushwork…` 的 D015 式尾部，没有任何"平涂/无 3D"约束；嘴型动作只在句子中轻描淡写（`pouting with her cheeks puffed out`），模型只画了符号没画鼓腮。
 - **改法（已生效）**：加 `Flat 2D anime cel illustration: bold clean black ink outlines, flat bright colours with hard-edged two-tone cel shadows, simple shapes, no 3D rendering, no soft airbrush, no photoreal shading, no glossy plastic look.`；鼓腮第一次重做（s9723）仍丢鼓腮（6.5），第二次改成 `her cheeks puffed out round like a balloon in a cute sulky pout, lips pressed into a tiny tight hmph, one small clenched fist raised beside her chin` 才画出来（7.5–8）；惊讶改成 `both hands lifted to her cheeks` → 8。
 - **顺带**：可爱小动作头像（比耶 Wink 9、猫爪双手 9、双手托腮 8.5、挥手 7.5）——手势要写清哪只手/手指状态；`both hands drawn the same way` 可减少一手变形（A12 初版左手像红色爪套 7 → 改写后 9）。
+
+## R14. 头像 v2「FLAT2D 平涂句」整批（种子 9723/9724/9731/9732/9742/9743，2026-12-30）
+- **用户反馈**：「9723，9724，9731，9732，9742，9743 都带有 3D 感不太行，我要的是 2D 效果的……而且要使用原皮」。
+- **当时写法**：在人物句后加 `Flat 2D anime cel illustration: bold clean black ink outlines, flat bright colours with hard-edged two-tone cel shadows, simple shapes, no 3D rendering, no soft airbrush, no photoreal shading, no glossy plastic look.`；纯色背景（粉/黄/紫/奶油）+ 1024×1024 方形大头；服装混用开衫/粉缎带。
+- **问题**：AI 复核当时给了 8.5–9 的「2D 平涂分」但用户仍觉 3D 感重——复核模型对「3D 感」不可靠，以用户肉眼为准。原因推测：① 否定句里的 3D / rendering / shading / glossy 等词被模型当成 3D 线索（越写越「渲染」）；② 纯色底 + 方形大头特写 = 3D 手办/渲染头像既视感；③ 非原皮服装让「这是芝芝本人」的锚点（D 批 LoRA 数据）变弱。
+- **改法（第 3 批 v3，种子 9751–9755，用户尚未最终确认）**：删掉整句 FLAT2D（任何位置不出现 3D/render/shading/glossy/cel/shadow 词）；用 D015 被认可的尾句 `… airy painterly brushwork, film grain, crisp lineart, sharp focus on her face and bright blue eyes, clear soft light.`；背景改实景（樱花街道 / 春日公园 / 樱花庭院 / 阳光房间）；服装回原皮 `white sailor-style school blouse with a navy collar and a red ribbon`；1232×1584 竖图生成后居中裁 1024×1024。
+- **附带**：鼓腮在 v3 第一版（s9751）又没鼓起来 → 换 `her cheeks puffed out full of air like a little hamster … lips pressed tight in a tiny hmph`（s9755）后成立。
