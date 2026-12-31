@@ -93,3 +93,10 @@
 - **问题**：AI 复核当时给了 8.5–9 的「2D 平涂分」但用户仍觉 3D 感重——复核模型对「3D 感」不可靠，以用户肉眼为准。原因推测：① 否定句里的 3D / rendering / shading / glossy 等词被模型当成 3D 线索（越写越「渲染」）；② 纯色底 + 方形大头特写 = 3D 手办/渲染头像既视感；③ 非原皮服装让「这是芝芝本人」的锚点（D 批 LoRA 数据）变弱。
 - **改法（第 3 批 v3，种子 9751–9755，用户尚未最终确认）**：删掉整句 FLAT2D（任何位置不出现 3D/render/shading/glossy/cel/shadow 词）；用 D015 被认可的尾句 `… airy painterly brushwork, film grain, crisp lineart, sharp focus on her face and bright blue eyes, clear soft light.`；背景改实景（樱花街道 / 春日公园 / 樱花庭院 / 阳光房间）；服装回原皮 `white sailor-style school blouse with a navy collar and a red ribbon`；1232×1584 竖图生成后居中裁 1024×1024。
 - **附带**：鼓腮在 v3 第一版（s9751）又没鼓起来 → 换 `her cheeks puffed out full of air like a little hamster … lips pressed tight in a tiny hmph`（s9755）后成立。
+
+## R15. 头像「原皮」写错：藏青领 + 红领结、无开衫（种子 9751–9755，2026-12-30）
+- **用户纠正**：「现在这个不是原皮，是需要开衫的」。
+- **错在哪**：把原皮写成了 `white sailor-style school blouse with a navy collar and a red ribbon`（无开衫、领结红色）。查 LoRA 训练数据（`dataset/zz_*.txt`、`dataset_v2/syn_*.txt`）里原皮标签是 **`white sailor collar, yellow ribbon, yellow cardigan, long sleeves, blue pleated skirt`** —— 白水手领、**黄**蝴蝶结、**黄**色针织开衫、长袖、蓝色百褶裙。
+- **正确写法**：`wearing a white sailor-style school blouse with a white sailor collar and a yellow ribbon, a soft yellow knitted cardigan worn open over it with long sleeves, and a blue pleated skirt`（item 也要同步写 `white sailor collar with yellow ribbon, soft yellow knitted cardigan, long sleeves`）。
+- **重做（种子 9761–9764）**：四张原皮齐全、2D 8.5–9；A12 猫爪 8.5（右手手指分界略糊）、A04 8.5–9、A03 8.5（情绪偏"鼓劲"）、A11 8（V 手势不标准像挥手，可换措辞重抽：`index and middle fingers raised in a clear V sign`）。
+- **教训**：写「原皮/换装」之前先翻 `lora_tools/zhizhi_run/dataset*/` 的标签原文，别凭印象写。
