@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.5.0 — 2026-12-30
+- 用户反馈 A03/A04 初版「3D 感太重」+ 要社媒头像带可爱小动作 → 重做并通过：A03r2 鼓腮+小拳头 7.5–8、A04r 惊讶+捧脸 8；新增 4 张社媒头像：A11 比耶 Wink 9、A12r2 猫爪姿势 9、A13 挥手 7.5、A14 双手托腮 8.5。产物 `outputs/moss_avatar_test/`（`overview_social_v2.png`、`prompts_v2/`），脚本 `moss_avatar10b.py`。
+- SKILL.md §12 补：`FLAT2D` 平涂约束句、鼓腮/惊讶/猫爪的机制写法、可爱动作命中率。references/rejected.md 新增 R13。
+
 ## v1.4.0 — 2026-12-30
 - 新增画风与头像实测：20 种画风各 1 张（`outputs/moss_style_test/`，`moss_style20b.py`）+ 10 张 1024×1024 头像（`outputs/moss_avatar_test/`，`moss_avatar10.py`）。SKILL.md §12 补充命中率与头像写法；`references/templates.md` 新增 T8 画风词表（20 行可直接抄的 meta+风格句）。
 - 要点：强风格概念（简笔画/赛璐珞/厚涂/chibi/少女漫/少年漫/铅笔/波普/3D卡通/浮世绘/绘本/水墨）一次命中 8–10；水彩/扁平矢量/古典油画/涂鸦/剪纸/像素易漂（6–7，已给补词方向，待验证）。头像 10/10 构图合格；嘴型变化的表情（鼓腮/惊讶）易丢嘴。
