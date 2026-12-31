@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.4.0 — 2026-12-30
+- 新增画风与头像实测：20 种画风各 1 张（`outputs/moss_style_test/`，`moss_style20b.py`）+ 10 张 1024×1024 头像（`outputs/moss_avatar_test/`，`moss_avatar10.py`）。SKILL.md §12 补充命中率与头像写法；`references/templates.md` 新增 T8 画风词表（20 行可直接抄的 meta+风格句）。
+- 要点：强风格概念（简笔画/赛璐珞/厚涂/chibi/少女漫/少年漫/铅笔/波普/3D卡通/浮世绘/绘本/水墨）一次命中 8–10；水彩/扁平矢量/古典油画/涂鸦/剪纸/像素易漂（6–7，已给补词方向，待验证）。头像 10/10 构图合格；嘴型变化的表情（鼓腮/惊讶）易丢嘴。
+
 ## v1.3.0 — 2026-12-30
 - 新增「日漫短篇（右→左多格）」实测：6 页《雨停之后》6/6 页阅读顺序对位、12/12 条文字全对（气泡/思考泡/旁白框/拟声词）。SKILL.md §11 与 `references/comic-multipanel.md` §7 补充：RTL 写法（summary 逐格列明位置 + `Panel N (位置):` caption 前缀）、4 种版式、`label:"text"` 四种用法、**颜色词决定黑白/彩色**、RTL 需复核。脚本 `moss_comic_story.py`；产物 `outputs/moss_manga_story/`。
 

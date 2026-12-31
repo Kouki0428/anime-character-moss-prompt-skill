@@ -1,7 +1,7 @@
 ---
 name: anime-character-moss-prompt-skill
 description: 用本地 MOSS-Image（ComfyUI + 芝芝/zhizhi LoRA）生成动画角色 CG 的提示词写作与生产技能：layout 编译（summary.meta + 布局锚点框）、自然语言 caption 写法、人物/瞳色/手部/精细度规则、特殊镜头光学词、提示词换发型、「2D 动画角色 × 真实景点照片」合成感配方、负面词、采样参数、放大链与踩坑清单。当用户要求用 MOSS 生图/重抽/写或改 MOSS 提示词，或排查「3D 感、瞳色漂移、手畸形、发虚、黑框、背景/构图/姿势不对」等问题时使用。
-version: 1.3.0
+version: 1.4.0
 ---
 
 # anime-character-moss-prompt-skill
@@ -149,7 +149,16 @@ prompt = compile_prompt(draft)   # 返回的是 JSON 字符串，直接喂 CLIPT
 - 详见 `references/comic-multipanel.md`（含网格坐标、模板、已登记案例）；脚本 `lora_tools/zhizhi_run/moss_comic.py`、`moss_comic_fix.py`；产物 `outputs/moss_comic_test/`。
 - **日漫短篇（右→左多格，6 页实测 6/6 对位，v1.3.0 补充）**：summary 开头写 `Read in Japanese manga order, right to left and top to bottom.` 并逐格列明位置（`Panel 1 is the wide panel across the top; panel 2 is the bottom-right panel; panel 3 is the bottom-left panel.`），每条 item caption 以 `Panel N (位置):` 开头。版式：上宽+下2、上2+下2、上宽+中2+下宽、上2+下宽都成立。`label:"text"` 可画四种：对话气泡 / 思考泡（cloud dots）/ 旁白框（rectangular narration box）/ 拟声词（sound effect characters with no bubble）。**黑白还是彩色由 caption 的颜色词决定**（meta 写 black and white 也压不住 黄雨衣/红项圈/金铃铛 → 出彩漫）；要黑白就别写颜色词。RTL 非 100% 稳定，生成后必须逐页复核格子对位，错位换 seed 重抽。脚本 `lora_tools/zhizhi_run/moss_comic_story.py`；产物 `outputs/moss_manga_story/`。
 
-## 12. 参考文件
+## 12. 画风与头像（实测 2026-12-30：20 种画风各 1 张 + 10 张头像）
+
+**头像（1024×1024，10/10 构图合格）**：`meta ["anime illustration","film still"]` + 1 个 `label:"character"` item（bbox `[176,96,848,992]`）+ `close-up bust portrait … head and shoulders centred, facing the viewer` + 表情/服装/道具/背景 + D015 式 tail。睁眼/眨眼/闭眼/戴帽/戴眼镜/猫耳都稳（9–9.5 分）；**鼓腮、惊讶这类"嘴型+眉眼变化"容易丢嘴、不夸张（7–7.5）→ caption 明确写嘴部（`cheeks puffed and mouth pursed`、`mouth open in a round O`）并重抽**。1024×1024 约 80–90s/张。
+
+**画风词命中率（同一主题、同一结构，只换风格词；1232×1584，1 个 character item `[236,60,996,1520]`）**
+- 稳（9–10）：简笔画 `simple doodle / marker drawing`（10）、赛璐珞 `anime screencap / cel shading`（10）、厚涂 `anime key visual / airy painterly brushwork`（10）、Q版 `chibi`（9）、少女漫 `shoujo manga`（9）、少年黑白漫 `manga / black and white manga`（9）、铅笔素描 `pencil sketch / graphite`（9）、波普 `pop art`（9）、3D 卡通 `3D cartoon / 3D render`（9）、浮世绘 `ukiyo-e / woodblock print`（9）、绘本 `storybook illustration`（8.5）、国风水墨 `shuimo / chinese ink wash`（8）、黏土定格 `claymation / polymer clay`（8）、蜡笔 `crayon drawing`（7）。
+- 易漂（6–7，需补机制词，待验证）：**水彩**（只写 `watercolor painting` → 仍是薄涂数字插画；补 `wet-on-wet bleeding edges / cold-press paper grain / white unpainted margins`）；**扁平矢量**（会留动漫描线 → `no outlines, geometric shapes only`）；**古典油画**（动漫脸压不住 → 只能到"厚涂油画感"）；**街头涂鸦**（只涂墙不涂人 → `figure painted with spray paint, bold black spray-paint outlines`）；**剪纸纸艺**（退化成扁平插画 → `cut paper edges, drop shadows between layers`）；**像素画**（像缩小图 → `limited palette, uniform pixel grid, crisp square pixels`）。
+- 详见 `references/templates.md` §T8 画风词表；产物 `outputs/moss_style_test/`、`outputs/moss_avatar_test/`；脚本 `moss_style20b.py`、`moss_avatar10.py`。
+
+## 13. 参考文件
 
 - `references/accepted.md`：被用户认可的好图档案（完整提示词 + seed + 结论）。
 - `references/rejected.md`：被否的提示词/版本与教训。

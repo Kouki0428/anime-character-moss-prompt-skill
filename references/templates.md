@@ -87,3 +87,34 @@ watermark, text, signature, jpeg artifact, blurry, two girls, multiple girls, ex
 - 同编号优化重抽：`原 seed + 3000 / +4000 / +5000`。
 - 真实景点 v6：58xx（01–10 对应 5801–5810），补抽 5821…（02）、5823（04）。
 - 每张输出 `{idx}_s{seed}.png`（1232×1584）与 `{idx}_s{seed}_up2464x3168.png`（或横版 `up3584x2016`）。
+
+---
+
+## T8. 画风词表（20 种实测命中度，2026-12-30）
+
+统一主题/结构（1 个 character item + meta + caption），只换风格词。**加粗=稳（9–10）**，其余=需补机制词（待验证）。
+
+| 画风 | meta 词 | caption 关键风格句（可直接抄） | 命中 |
+|---|---|---|---|
+| 简笔画涂鸦 | `["simple doodle","marker drawing"]` | `A very simple and charming doodle drawn with a black marker on plain white paper: … dot eyes and a big happy smile, stick-figure arms and legs, a round sun, two little flowers and a heart scribbled around her; no shading, no colour, lots of empty white paper` | **10** |
+| Q版 chibi | `["chibi","anime illustration"]` | `An adorable chibi (super-deformed) anime illustration: huge round head and small body about two heads tall … thick clean outlines, flat bright cel colours, pastel background with stars and hearts, sticker-like kawaii style` | **9** |
+| 赛璐珞 | `["anime screencap","cel shading","anime illustration"]` | `A high-quality anime screencap from a modern TV anime: … bold crisp black outlines, flat bright colours, hard-edged two-tone cel shadows, simple glossy hair highlight band` | **10** |
+| 少女漫 | `["shoujo manga","anime illustration"]` | `A romantic 1990s shoujo manga illustration: … huge sparkling eyes full of highlights and tiny stars, thin elegant lineart, soft pastel watercolour tones, bubbles of light, star sparkles, dreamy soft-focus pastel background` | **9** |
+| 黑白少年漫 | `["manga","comic page","black and white manga"]` | `A black-and-white Japanese shonen manga panel: … bold black ink lineart, screentone shading and halftone dots, speed lines and action lines, high-contrast inking` | **9** |
+| 厚涂 | `["anime illustration","key visual"]` | `A gorgeous painterly anime key visual: … rich soft brushwork, semi-realistic rendering with detailed lighting, warm rim light, glowing highlights, cinematic depth` | **10** |
+| 水彩 | `["watercolor painting","illustration"]` | `soft transparent washes, wet-on-wet bleeding edges, visible paper grain, loose brush strokes, white margins of unpainted paper`（不够！要再加强纸纹/边缘，少写动漫词） | 6 |
+| 国风水墨 | `["chinese ink wash painting","shuimo","traditional chinese painting"]` | `expressive black ink brush strokes with varying wetness, dry brush texture, large areas of blank paper, a small red seal stamp in the corner` | 8 |
+| 像素画 | `["pixel art","retro game"]` | `16-bit pixel art … chunky visible square pixels; limited palette, crisp pixel outlines, ordered dithering`（补 `uniform pixel grid, crisp square pixels`） | 7 |
+| 扁平矢量 | `["flat vector illustration"]` | `clean geometric shapes, bold flat colour blocks, minimal outlines, subtle grainy texture`（补 `no outlines at all, geometric shapes only`；眼睛别用纯圆块） | 6 |
+| 古典油画 | `["oil painting","classical painting"]` | `thick impasto brush strokes, visible canvas weave, rich warm glazing, dramatic chiaroscuro light`（模型仍画动漫脸 → 接受"厚涂油画感"或重抽） | 6 |
+| 蜡笔 | `["crayon drawing","childlike drawing"]` | `child's crayon drawing: waxy crayon strokes, heavy outlines in dark brown crayon, scribbled colour filling, visible crayon grain and paper tooth` | 7 |
+| 铅笔素描 | `["pencil sketch","graphite drawing"]` | `A detailed graphite pencil sketch in a sketchbook: fine pencil lines, cross-hatching for shadows, soft smudged shading, monochrome greyscale, light construction lines still visible` | **9** |
+| 波普 | `["pop art","comic illustration"]` | `bold pop art illustration in 1960s pop art comics: thick black outlines, flat saturated primary colours of red, yellow and blue, Ben-Day halftone dots, dramatic diagonal composition` | **9** |
+| 街头涂鸦 | `["graffiti","street art"]` | `spray paint on a weathered brick wall, bold black outlines, paint drips, spray speckles`（只涂墙不涂人 → 加 `the girl painted with spray paint too, bold black spray-paint outlines`） | 6 |
+| 3D卡通 | `["3D cartoon","3D render","animation studio render"]` | `3D cartoon character render in the style of a modern 3D animated feature film: big expressive eyes, soft rounded features, subsurface scattering, rim light, depth of field` | **9** |
+| 黏土定格 | `["claymation","stop motion","polymer clay"]` | `sculpted as a cute polymer clay figure with visible fingerprints, matte plasticine colours, tiny glass bead eyes, miniature handmade clay set, warm studio lighting, shallow depth of field` | 8 |
+| 浮世绘 | `["ukiyo-e","woodblock print","japanese traditional art"]` | `flat colour areas with bold black keyblock outlines, visible woodgrain and paper texture, stylised waves and clouds, muted indigo, vermilion and cream palette` | **9** |
+| 剪纸纸艺 | `["paper cutout art","paper craft illustration"]` | `built from clean cut paper shapes with crisp edges and subtle drop shadows for depth, textured cardstock, layered diorama look`（漂成扁平插画 → 加 `cut paper edges, drop shadows between paper layers`） | 6 |
+| 绘本童话 | `["storybook illustration","children's book"]` | `soft gouache and coloured pencil textures, warm cosy palette, rounded friendly shapes, fine paper grain, whimsical details, classic picture-book charm` | 8.5 |
+
+注：黑白画风（S01/S05/S08/S13）要**去颜色词**（不提金发蓝眼、黄雨衣等）；本批 mono 写法 `a girl with long twintails and big bright eyes` 成功。
