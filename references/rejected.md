@@ -79,3 +79,10 @@
 - 换分辨率不重算布局框（bbox 不缩放）→ 四周黑框（必须等比缩放后重新 `compile_prompt`）。
 - `1920×1080` 作为生成分辨率 → 被拒（1080 不是 16 的倍数）；横版用 `1792×1008`。
 - 纯 MOSS（无 LoRA）时期：写「两侧扎小束」会被打回标准双马尾；删掉扎发词变披发成功但易出克隆人/Q 版 → 结论：发型用专有名词写、保留 meta、多抽 seed（见 SKILL.md §7）。
+
+## R13. 头像 A03 鼓腮小生气 / A04 惊讶睁大眼（初版，2026-12-30）
+- **用户反馈**：「3，4 的 3D 感太重」；同时要「可以用作社交媒体的头像、带一点可爱的小动作」。
+- **现象**：A03 没画嘴、只剩符号，像嘟嘴；A04 上眼睑下压、不夸张；两张都有偏 3D/柔光质感（评分 7 / 7.5）。
+- **原因**：头像初版 prompt 只有 `airy painterly brushwork…` 的 D015 式尾部，没有任何"平涂/无 3D"约束；嘴型动作只在句子中轻描淡写（`pouting with her cheeks puffed out`），模型只画了符号没画鼓腮。
+- **改法（已生效）**：加 `Flat 2D anime cel illustration: bold clean black ink outlines, flat bright colours with hard-edged two-tone cel shadows, simple shapes, no 3D rendering, no soft airbrush, no photoreal shading, no glossy plastic look.`；鼓腮第一次重做（s9723）仍丢鼓腮（6.5），第二次改成 `her cheeks puffed out round like a balloon in a cute sulky pout, lips pressed into a tiny tight hmph, one small clenched fist raised beside her chin` 才画出来（7.5–8）；惊讶改成 `both hands lifted to her cheeks` → 8。
+- **顺带**：可爱小动作头像（比耶 Wink 9、猫爪双手 9、双手托腮 8.5、挥手 7.5）——手势要写清哪只手/手指状态；`both hands drawn the same way` 可减少一手变形（A12 初版左手像红色爪套 7 → 改写后 9）。
