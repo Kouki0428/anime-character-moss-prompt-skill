@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v1.5.2 — 2026-12-30
+- 用户纠正「不是原皮，需要开衫」→ R15：原皮按 LoRA 数据集标签 = `white sailor collar, yellow ribbon, yellow cardigan, long sleeves, blue pleated skirt`（白水手领 + 黄蝴蝶结 + **黄开衫** + 长袖 + 蓝百褶裙）；修正 SKILL.md §12 的头像 2D 配方服装句。
+- 带黄开衫重做 4 张（种子 9761–9764）：`outputs/moss_avatar_test/原皮开衫_*.png`、`overview_original_skin_cardigan.png`、`prompts_v4/`；复核 2D 8.5–9、原皮齐全。
+
 ## v1.5.1 — 2026-12-30
 - 用户否决 v1.5.0 的「FLAT2D 平涂句」整批（6 个种子仍 3D 感重）并要求「原皮」→ 新增 R14：否定句里的 3D/render/shading/glossy 会反带 3D 感、纯色底+方形大头像手办、非原皮削弱角色锚点。
 - 头像 2D 最终配方（SKILL.md §12）：D015 尾句 + 实景背景 + 原皮白水手服 + 1232×1584 生成裁 1024 方形；第 3 批 `原皮2D_A03/A04/A11/A12`（种子 9751–9755），复核 8.5–9，产物 `outputs/moss_avatar_test/`（`overview_original_skin_2d.png`、`prompts_v3/`、`原皮2D_竖版原图/`），脚本 `moss_avatar10c.py`。
